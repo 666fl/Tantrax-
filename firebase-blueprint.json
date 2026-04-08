@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury fashion item in the Tantrax collection.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name" },
+        "description": { "type": "string", "description": "Luxury storytelling description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "category": { "type": "string", "enum": ["Apparel", "Accessories", "Footwear"] },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "URLs of product images" },
+        "sizes": { "type": "array", "items": { "type": "string" }, "description": "Available sizes" },
+        "stock": { "type": "integer", "description": "Current inventory level" },
+        "isLimited": { "type": "boolean", "description": "Whether this is a limited drop" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "category", "images", "stock"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A VIP customer profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"], "description": "User role for RBAC" },
+        "wishlist": { "type": "array", "items": { "type": "string" }, "description": "Array of product IDs" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A completed purchase.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Publicly viewable product catalog."
+    },
+    "users": {
+      "schema": "User",
+      "description": "Private user profiles."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Customer order history."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-brand-gold: #b8965a;
+  --color-brand-black: #0A0A0A;
+  --color-brand-white: #faf8f4;
+  --color-brand-saffron: #b8965a; /* Using gold as primary accent now */
+}
+
+@layer base {
+  body {
+    @apply bg-brand-white text-brand-black font-sans antialiased selection:bg-brand-gold selection:text-white;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 150px;
+    background-blend-mode: overlay;
+    opacity: 0.98;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight normal-case;
+  }
+}
+
+/* Custom Cursor */
+.custom-cursor-ring {
+  @apply fixed pointer-events-none z-[100] w-6 h-6 border border-brand-gold/40 rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out hidden md:block;
+}
+
+.minimal-card {
+  @apply bg-white/40 backdrop-blur-sm border border-white/20 transition-all duration-500 hover:bg-white/60 hover:border-brand-gold/20;
+}
+
+.luxury-gradient {
+  background: linear-gradient(135deg, #faf8f4 0%, #f0ede6 100%);
+}
+
+.gold-text {
+  @apply text-brand-gold;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+.writing-mode-vertical {
+  writing-mode: vertical-rl;
+}
